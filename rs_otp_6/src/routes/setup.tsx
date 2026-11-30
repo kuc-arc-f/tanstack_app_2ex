@@ -15,6 +15,7 @@ function RouteComponent() {
   const [password, setPassword] = useState('');
   const [imgSrc, setImgSrc] = useState('');
   const [auth2Disp, setAuth2Disp] = useState('');
+  const [errMsg, setErrMsg] = useState("");
 
   const apiHandle = async function(path, body){
     console.log("#apiHandle")
@@ -77,6 +78,7 @@ function RouteComponent() {
   const enable = async() => {
     console.log("#enable");
     try{
+      setErrMsg("")
       const value = LibAuth.getCookieValue(Config.COOKIE_AUTH_1_KEY)
       console.log('value=', value);
       if(!value){ 
@@ -91,6 +93,7 @@ function RouteComponent() {
       );
       console.log(resp);
       if(!resp.success){
+        setErrMsg(resp.message)
         alert("error")
       }else{
         LibAuth.setCookie(Config.COOKIE_AUTH_2_KEY, Number(value) , 30);
@@ -137,6 +140,13 @@ function RouteComponent() {
             <p>手入力キー: <code id="mk"></code></p>
             <input id="code_6" inputMode="numeric" maxLength="6" placeholder="6 桁コード" 
             className="p-2 border border-gray-300 rounded" /><br />
+            {/* error-text */}
+            <div>  
+              {(errMsg !=="") ? (<div className="text-red-600">
+                {errMsg}
+              </div>
+              ):(<></>)}
+            </div>
             <button onClick={()=>{enable();}} 
             className="my-2 bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded" 
             >コード登録</button>
